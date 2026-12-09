@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Karnaval Kombinator</title>
+<meta name="claude:search" content="Media pembelajaran matematika interaktif bertema karnaval untuk SMA. Berisi materi kaidah pencacahan, faktorial, permutasi, dan kombinasi, 20 soal kuis dengan penilaian otomatis, refleksi, dan rekap nilai. Gaya kartun pastel ceria dengan maskot badut.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4ea;--card:#fff;--ink:#3b2f4a;--mut:#7a6b8a;--pink:#ff9ec4;--blue:#a7d8ff;--yel:#ffe58f;--lav:#d9c8ff;--mint:#b8f0d8;--peach:#ffcfae;--ok:#2e9e6b;--bad:#d6456b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2140;--card:#3a2f55;--ink:#fff3e8;--mut:#cbbde0;--ok:#6fe0a8;--bad:#ff8fae;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a2140;--card:#3a2f55;--ink:#fff3e8;--mut:#cbbde0;--ok:#6fe0a8;--bad:#ff8fae;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;transition:background .4s}
+body.night{background:#1c1640 radial-gradient(circle at 20% 15%,#fff 0 1.5px,transparent 2px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#ffe58f 0 2px,transparent 3px) 0 0/130px 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:'Baloo 2',cursive;margin:.2em 0;line-height:1.15}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 90px}
+.bunting{height:34px;background:linear-gradient(135deg,var(--pink) 25%,transparent 25%) 0 0/34px 34px,linear-gradient(225deg,var(--blue) 25%,transparent 25%) 17px 0/34px 34px,linear-gradient(135deg,var(--yel) 25%,transparent 25%) 34px 0/34px 34px;opacity:.9;border-radius:0 0 12px 12px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08);margin:14px 0;border:3px solid var(--lav)}
+.card.p{border-color:var(--pink)}.card.b{border-color:var(--blue)}.card.y{border-color:var(--yel)}.card.m{border-color:var(--mint)}
+.hero{text-align:center}.hero h1{font-size:clamp(2.2rem,8vw,4rem);color:var(--pink);text-shadow:3px 3px 0 var(--yel)}
+.hero p{color:var(--mut);font-size:1.1rem}
+.btn{font:800 1rem 'Baloo 2',cursive;border:0;border-radius:999px;padding:10px 22px;background:var(--pink);color:#4a1d36;cursor:pointer;box-shadow:0 5px 0 #e36a9c;transition:.1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #e36a9c}
+.btn.s{background:var(--blue);box-shadow:0 5px 0 #6fb1e0;color:#1d3550}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.big{font-size:1.4rem;padding:14px 34px}
+input,textarea,select{font:inherit;width:100%;padding:10px 14px;border-radius:14px;border:3px solid var(--lav);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px}.tab{flex:0 0 auto;border:3px solid var(--lav);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:800 .95rem 'Baloo 2';cursor:pointer}
+.tab.on{background:var(--yel);color:#4a3a00;border-color:var(--yel)}
+.fm{background:var(--mint);color:#1b3d2e;border-radius:14px;padding:10px 14px;font:800 1.1rem 'Baloo 2';margin:10px 0;overflow-x:auto}
+.ex{background:var(--peach);color:#4a2a10;border-radius:14px;padding:10px 14px;margin:10px 0}
+.big-e{font-size:3rem}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border-radius:16px;border:3px solid var(--lav);background:var(--bg);color:var(--ink);font:700 1rem Nunito;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--pink)}.opt.ok{background:var(--mint);color:#12402b;border-color:#2e9e6b}.opt.no{background:#ffd0dc;color:#5a1030;border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px;border-radius:14px;background:var(--yel);color:#3f3200}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.dot{width:14px;height:14px;border-radius:50%;background:var(--lav)}.dot.c{background:var(--ok)}.dot.w{background:var(--bad)}.dot.cur{outline:3px solid var(--pink)}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.scale{display:flex;gap:8px}.scale button{flex:1;padding:10px 0;border-radius:14px;border:3px solid var(--lav);background:var(--bg);color:var(--ink);font:800 1.1rem 'Baloo 2';cursor:pointer}.scale button.on{background:var(--pink);color:#4a1d36;border-color:var(--pink)}
+.mj{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:center;margin:8px 0}
+.score{font:800 4rem 'Baloo 2';color:var(--pink);text-align:center}
+.float{animation:fl 3s ease-in-out infinite;display:inline-block}@keyframes fl{50%{transform:translateY(-8px) rotate(2deg)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.cols{grid-template-columns:1fr}.mj{grid-template-columns:1fr}}
+.nightcard{background:rgba(255,255,255,.93);color:#3b2f4a}.nightcard textarea{background:#fff;color:#3b2f4a}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html:root:not([data-theme="x"]){--bg:#d91a12;--card:#fff3d6;--ink:#1a0a0a;--mut:#fff3d6;--lav:#fff3d6;--pink:#ffd21f;--ok:#1d7a4d;--bad:#b3122b;color-scheme:light}
+body{color:#fff;font:600 20px/1.4 'Barlow Condensed',system-ui,sans-serif;background:repeating-conic-gradient(from 0deg at 50% 25%,#e31e14 0 7.5deg,#c4130b 7.5deg 15deg) fixed}
+body.night{background:radial-gradient(circle at 20% 15%,#ffd21f 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#fff 0 2px,transparent 3px) 0 0/130px 110px,repeating-conic-gradient(from 0deg at 50% 25%,#5d0705 0 7.5deg,#3d0403 7.5deg 15deg) fixed}
+h1,h2,h3,.btn,.tab,.fm,.scale button,.score{font-family:'Bodoni Moda','Playfair Display',serif;letter-spacing:-.03em}
+h1,h2{font-weight:900;line-height:.95}h3{font-weight:700}
+.hero h1{color:#fff3d6;text-shadow:4px 4px 0 #1a0a0a;font-size:clamp(2.6rem,11vw,5rem)}
+.bunting{height:40px;background:linear-gradient(135deg,#ffd21f 25%,transparent 25%) 0 0/40px 40px,linear-gradient(225deg,#fff3d6 25%,transparent 25%) 20px 0/40px 40px;border-bottom:4px solid #1a0a0a;border-radius:0}
+.card,.card.p,.card.b,.card.y,.card.m{background:#fff3d6;color:#1a0a0a;border:4px solid #1a0a0a;box-shadow:7px 7px 0 #1a0a0a;border-radius:22px}
+.card.y{background:#ffd21f}.card.p{background:#fff3d6}.card.m{background:#ffe3a0}
+.btn{background:#ffd21f;color:#1a0a0a;border:3px solid #1a0a0a;box-shadow:0 5px 0 #1a0a0a;font-weight:900;text-transform:uppercase;letter-spacing:0}
+.btn.s{background:#fff3d6;color:#1a0a0a;box-shadow:0 5px 0 #1a0a0a}.btn:active{box-shadow:0 1px 0 #1a0a0a}
+input,textarea,select,.opt{background:#fff;color:#1a0a0a;border:3px solid #1a0a0a;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem}
+.opt:hover:not([disabled]){background:#ffd21f;border-color:#1a0a0a}.opt.ok{background:#b8f0d8;border-color:#1a0a0a}.opt.no{background:#ffb3bf;border-color:#1a0a0a}
+.tab{border:3px solid #1a0a0a;background:#fff3d6;color:#1a0a0a}.tab.on{background:#ffd21f;border-color:#1a0a0a}
+.fm{background:#ffd21f;color:#1a0a0a;border:3px solid #1a0a0a}.ex{background:#ffe3a0;border:3px dashed #1a0a0a;color:#1a0a0a}
+.fb{background:#ffd21f;color:#1a0a0a;border:3px solid #1a0a0a}
+.dot{background:#fff3d6;border:2px solid #1a0a0a}.dot.c{background:#3ddc84}.dot.w{background:#1a0a0a}.dot.cur{outline:3px solid #ffd21f}
+.score{color:#d91a12;text-shadow:3px 3px 0 #1a0a0a}
+.scale button{border:3px solid #1a0a0a;background:#fff;color:#1a0a0a}.scale button.on{background:#d91a12;color:#fff}
+.nightcard{border-color:#1a0a0a}.nav{background:linear-gradient(transparent,rgba(0,0,0,.35))}
+#main>h2,.hero p{color:#fff}
+#main>h2{text-shadow:3px 3px 0 #1a0a0a;font-size:2.2rem;transform:rotate(-1.5deg)}
+.wrap{max-width:860px}
+body{font-size:21px;line-height:1.45}
+.card{transform:rotate(-.5deg);padding:22px 24px}.card:nth-child(even){transform:rotate(.6deg)}
+.card .big-e,.big-e{background:#fff;border:4px solid #1a0a0a;border-radius:50%;padding:8px;line-height:0;box-shadow:4px 4px 0 #1a0a0a;display:inline-block;font-size:0}
+.card .big-e{float:right;margin:-40px -10px 8px 12px;transform:rotate(9deg)}
+.card h3{display:inline-block;background:#d91a12;color:#fff3d6;padding:2px 14px;border:3px solid #1a0a0a;border-radius:8px;transform:rotate(-2deg);font-size:1.1rem;letter-spacing:0}
+.card h2{display:inline;background:linear-gradient(transparent 62%,rgba(217,26,18,.3) 62%);font-size:2rem}
+.card.y h2{background:linear-gradient(transparent 62%,#fff3d6 62%)}
+.kick{font:700 .95rem 'Barlow Condensed';letter-spacing:.35em;color:#ffd21f;margin:0}
+.hero h1 span{display:block;font-size:clamp(3rem,15vw,6.2rem);color:#fff3d6;text-shadow:5px 5px 0 #1a0a0a;line-height:.88;letter-spacing:-.05em}
+.hero h1 em{display:block;font-size:clamp(2.2rem,11vw,4.4rem);color:#ffd21f;-webkit-text-stroke:2px #1a0a0a;paint-order:stroke fill;text-shadow:4px 4px 0 #1a0a0a;transform:rotate(-3deg);margin-top:-2px}
+.rib{display:inline-block;background:#fff3d6;color:#1a0a0a;border:3px solid #1a0a0a;padding:4px 20px;font:700 1.2rem 'Barlow Condensed';transform:rotate(1.5deg);box-shadow:4px 4px 0 #1a0a0a;margin:12px 0 4px}
+.lights{height:14px;background:radial-gradient(circle,#ffd21f 0 5px,transparent 6px) 0 0/28px 14px;margin:8px 0}
+.stage{display:flex;align-items:flex-end;justify-content:center;margin-top:6px}
+.stage .side{margin:0 -8px 10px;transform:rotate(-7deg);line-height:0}.stage .r{transform:rotate(7deg)}
+.stage svg,.float svg{filter:drop-shadow(4px 4px 0 #1a0a0a)}
+.tab.on{transform:rotate(-3deg) scale(1.06)}.opt{padding:12px 16px;transition:transform .1s}.opt:hover:not([disabled]){transform:translateX(6px)}
+.card.form{transform:rotate(-1.2deg);max-width:460px;margin:16px auto}
+</style>
+
+<style id="layout-polish">
+/* Penyelarasan visual: palet merah-kuning tetap dipertahankan, dengan ruang lebih lega */
+:root {
+  --bg: #fff6e8;
+  --card: #fff3d6;
+  --ink: #281b1a;
+  --mut: #70514a;
+  --lav: #f2c7a4;
+  --pink: #ffd21f;
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--ink);
+  font: 600 18px/1.58 'Nunito', system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255,210,31,.20) 0 5px, transparent 6px),
+    radial-gradient(circle at 92% 30%, rgba(217,26,18,.10) 0 7px, transparent 8px),
+    #fff6e8;
+  background-size: 72px 72px, 104px 104px, auto;
+}
+body.night {
+  color: #fff3d6;
+  background:
+    radial-gradient(circle at 15% 18%, #ffd21f 0 2px, transparent 3px) 0 0/90px 90px,
+    radial-gradient(circle at 75% 65%, #fff3d6 0 2px, transparent 3px) 0 0/120px 110px,
+    #251b3b;
+}
+.wrap { max-width: 900px; padding: 18px 18px 110px; }
+.bunting { height: 34px; border: 0; border-radius: 0 0 14px 14px; }
+.hero { padding: 8px 0 18px; }
+.hero h1 {
+  color: #b91f18;
+  text-shadow: 3px 3px 0 #ffd21f;
+  font-size: clamp(2.5rem, 9vw, 4.8rem);
+  line-height: .98;
+  overflow-wrap: anywhere;
+}
+.hero h1 span { color: #b91f18; text-shadow: 3px 3px 0 #ffd21f; }
+.hero h1 em {
+  color: #ffd21f;
+  -webkit-text-stroke: 1.5px #281b1a;
+  text-shadow: 3px 3px 0 #281b1a;
+  margin-top: 5px;
+}
+.hero p, #main > h2 { color: #281b1a; text-shadow: none; }
+#main > h2 {
+  font-size: clamp(1.8rem, 6vw, 2.35rem);
+  line-height: 1.12;
+  transform: none;
+  margin: 12px 0 18px;
+}
+.kick { color: #a91c16; letter-spacing: .18em; line-height: 1.4; }
+.rib {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  transform: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+.stage { align-items: center; gap: 4px; margin: 12px auto 8px; }
+.stage .side { margin: 0; }
+.stage svg { max-width: 100%; height: auto; }
+.card, .card.p, .card.b, .card.y, .card.m {
+  transform: none;
+  margin: 18px 0;
+  padding: clamp(16px, 3.5vw, 26px);
+  border-width: 3px;
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 rgba(40,27,26,.14);
+}
+.card:nth-child(even) { transform: none; }
+.card h2 {
+  display: block;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  background: none;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  margin: 8px 0 12px;
+}
+.card.y h2 { background: none; }
+.card h3 {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.25;
+  transform: none;
+  border-radius: 10px;
+  padding: 5px 12px;
+  overflow-wrap: anywhere;
+}
+.card .big-e, .big-e {
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 62px;
+  height: 62px;
+  margin: 0 0 12px;
+  padding: 6px;
+  font-size: 2rem;
+  line-height: 1;
+  transform: none;
+}
+.card .big-e svg { width: 100%; height: 100%; }
+.btn {
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  white-space: normal;
+  line-height: 1.25;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn.big { font-size: 1.2rem; padding: 14px 24px; }
+.btn:hover:not([disabled]) { transform: translateY(-2px); }
+.row { align-items: center; gap: 12px; }
+.row > * { min-width: 0; }
+input, textarea, select, .opt {
+  min-width: 0;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+input, textarea, select { padding: 11px 13px; }
+.tabs {
+  gap: 10px;
+  padding: 7px 3px 12px;
+  scrollbar-width: thin;
+}
+.tab {
+  border-radius: 12px;
+  padding: 9px 14px;
+  white-space: nowrap;
+  transform: none !important;
+}
+.tab.on { transform: none !important; }
+.fm, .ex, .fb {
+  border-radius: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.fm { overflow-x: auto; }
+.opt {
+  margin: 10px 0;
+  padding: 13px 15px;
+  border-radius: 13px;
+  font-size: 1rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.opt:hover:not([disabled]) { transform: translateY(-1px); }
+.dots { gap: 7px; margin: 12px 0 16px; }
+.dot { flex: 0 0 13px; width: 13px; height: 13px; }
+.cols { gap: 14px; }
+.mj { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; }
+.mj > * { min-width: 0; }
+.mj select { width: 100%; }
+.form { max-width: 480px; width: 100%; }
+.nav {
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom,0px));
+  gap: 12px;
+  background: linear-gradient(transparent, rgba(255,246,232,.97) 38%);
+}
+.nav .btn { flex: 1 1 0; max-width: 220px; }
+.score { font-size: clamp(3rem, 12vw, 4rem); }
+.nightcard {
+  background: rgba(255,255,255,.96);
+  color: #281b1a;
+  border: 3px solid #ffd21f !important;
+}
+.nightcard textarea { background: #fff; color: #281b1a; }
+.scale { gap: 7px; }
+.scale button { min-width: 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 12px 13px 100px; }
+  .stage .side svg { width: 68px !important; }
+  .stage .float svg { width: 138px !important; height: auto !important; }
+  .card { border-radius: 18px; }
+  .row { flex-direction: column; align-items: stretch; }
+  .row > * { flex: 1 1 auto; width: 100%; }
+  .mj { grid-template-columns: 1fr; gap: 5px; padding: 8px 0; }
+  .cols { grid-template-columns: 1fr; }
+  .nav { padding-left: 12px; padding-right: 12px; }
+  .nav .btn { max-width: none; }
+  .hero h1 { font-size: clamp(2.2rem, 12vw, 3.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+
+
+<style id="red-carnival-cute-update">
+  body {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 24%,
+        #ed241b 0deg 7.5deg,
+        #c91612 7.5deg 15deg) fixed !important;
+    color: #fff8e9;
+  }
+  body::before { background: #e51e17 !important; }
+  .bunting { filter: drop-shadow(0 3px 0 rgba(30,10,8,.25)); }
+  .card, .card.p, .card.b, .card.y, .card.m {
+    border-radius: 24px !important;
+    box-shadow: 5px 6px 0 #210b09 !important;
+  }
+  .card h3 { transform: none !important; border-radius: 14px !important; }
+  .rib { transform: none !important; border-radius: 999px !important; }
+  .tab, .btn, .opt, input, textarea, select { border-radius: 16px !important; }
+  .btn { transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:active { transform: translateY(3px); }
+  .stage { align-items: center; gap: 12px; }
+  .stage .float { display:flex; align-items:center; justify-content:center; }
+  .float svg { overflow: visible; filter: drop-shadow(0 5px 0 rgba(25,8,8,.22)); }
+  .big-e { float: none !important; margin: 0 8px 8px 0 !important; vertical-align: middle; }
+  .card .big-e { float: none !important; margin: 0 8px 8px 0 !important; }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .stage { gap: 3px; }
+    .stage .side svg { width: 64px; }
+    .stage .float svg { max-width: 145px; height: auto; }
+    .hero h1 { line-height: 1.05; }
+    .card { padding: 16px !important; }
+  }
+</style>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="cover-title-and-mascot-polish">
+/* Tetap mempertahankan latar merah karnaval dan sinar radial aslinya. */
+.hero h1 {
+  font-family: 'Fredoka', 'Baloo 2', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: .015em !important;
+  line-height: .98 !important;
+  margin: 12px 0 18px !important;
+}
+.hero h1 span {
+  display: block;
+  color: #fff0c9 !important;
+  font-family: 'Fredoka', sans-serif !important;
+  font-size: clamp(3.15rem, 13vw, 5.8rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: .035em !important;
+  -webkit-text-stroke: 1.5px #8f2c1d;
+  text-shadow: 0 3px 0 #a63b1e, 0 6px 0 #6f211b, 2px 8px 12px rgba(48,10,8,.28) !important;
+}
+.hero h1 em {
+  display: block;
+  margin-top: 4px !important;
+  color: #ffdc62 !important;
+  font-family: 'Baloo 2', sans-serif !important;
+  font-size: clamp(2.5rem, 10vw, 4.5rem) !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em !important;
+  -webkit-text-stroke: 1px #8f2c1d !important;
+  text-shadow: 0 3px 0 #8f2c1d, 0 6px 0 #6f211b, 2px 8px 10px rgba(48,10,8,.25) !important;
+}
+.kick {
+  color: #fff2cf !important;
+  font-family: 'Fredoka', sans-serif !important;
+  font-size: clamp(1rem, 4vw, 1.35rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: .09em !important;
+  text-shadow: 0 2px 0 #8d241d, 0 3px 8px rgba(45,5,5,.4) !important;
+}
+.stage .float svg {
+  filter: drop-shadow(0 7px 0 rgba(90,20,15,.18)) drop-shadow(0 3px 8px rgba(60,10,10,.2));
+  overflow: visible;
+}
+@media(max-width:560px) {
+  .hero h1 { margin: 10px 0 16px !important; }
+  .hero h1 span { font-size: clamp(2.8rem, 12.5vw, 4rem) !important; }
+  .hero h1 em { font-size: clamp(2.3rem, 10vw, 3.4rem) !important; }
+  .kick { letter-spacing: .055em !important; }
+}
+</style>
+
+
+<style id="cohesive-carnival-redesign">
+:root {
+  --bg:#a91f22; --card:#fff4dc; --ink:#352522; --mut:#70534a;
+  --pink:#ef8b8e; --blue:#a9d2c8; --yel:#f5c45e; --lav:#e9b7a4;
+  --mint:#c5e2ce; --peach:#f4d1ae; --ok:#27744f; --bad:#a82e3a;
+}
+body {
+  color:#fff4dc !important;
+  font-family:'Nunito',system-ui,sans-serif !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,207,105,.22),transparent 44%),
+    repeating-conic-gradient(from 0deg at 50% 5%,#b9282a 0deg 8deg,#a51d22 8deg 16deg) fixed !important;
+}
+body::before { background:#a91f22 !important; }
+.wrap { max-width:880px; padding:16px 16px 105px !important; }
+.bunting {
+  height:42px !important;
+  background:linear-gradient(135deg,#f5c45e 25%,transparent 25%) 0 0/42px 42px,
+             linear-gradient(225deg,#fff0d2 25%,transparent 25%) 21px 0/42px 42px,
+             linear-gradient(135deg,#176b70 25%,transparent 25%) 42px 0/42px 42px !important;
+  opacity:1 !important;
+}
+.card {
+  background:#fff4dc !important; color:#352522 !important;
+  border:3px solid #5b2924 !important; border-radius:22px !important;
+  box-shadow:0 6px 0 rgba(66,22,20,.65) !important;
+  padding:18px !important; transform:none !important;
+}
+.card h2,.card h3 { color:#8f2828 !important; text-shadow:none !important; }
+.card p,.card li,.card label { color:#49332d; }
+.hero { padding:10px 0 22px !important; text-align:center; }
+.carnival-cover { max-width:760px; margin:0 auto; }
+.cover-kicker {
+  color:#ffe8b5; font:900 clamp(.78rem,2.8vw,1rem) 'Nunito',sans-serif;
+  letter-spacing:.16em; text-align:center; margin:12px auto 6px;
+  text-shadow:0 2px 0 #762021;
+}
+.cover-kicker span { color:#f5c45e; padding:0 5px; }
+.cover-scene {
+  position:relative; min-height:220px; max-width:620px; margin:0 auto;
+  display:flex; align-items:flex-end; justify-content:center; gap:0;
+  padding:14px 8px 4px;
+}
+.scene-mascot { z-index:2; line-height:0; filter:drop-shadow(0 7px 0 rgba(64,22,18,.25)); }
+.scene-mascot svg { width:clamp(128px,35vw,190px); height:auto; }
+.scene-train { width:clamp(105px,27vw,170px); margin:0 -13px 12px 0; z-index:1; }
+.scene-tent { width:clamp(102px,27vw,155px); margin:0 0 8px -12px; z-index:1; }
+.scene-star { position:absolute; color:#ffd66b; font-size:28px; text-shadow:0 2px 0 #6b2520; }
+.star-a { top:10px; left:18%; }.star-b { top:48px; right:17%; font-size:34px; }
+.scene-confetti { position:absolute; color:#f5c45e; font-size:19px; }
+.conf-a { top:65px; left:9%; }.conf-b { top:25px; right:8%; color:#a9d2c8; }
+.title-marquee {
+  width:min(100%,590px); margin:0 auto 10px; padding:10px 16px 13px;
+  position:relative; border:5px solid #f5c45e; border-radius:28px 28px 18px 18px;
+  background:linear-gradient(180deg,#fff2d4,#f4d8a8);
+  box-shadow:0 7px 0 #6f2422, inset 0 0 0 3px #fff9e9;
+  color:#8e2024;
+}
+.title-marquee:before,.title-marquee:after {
+  content:"✦ ✦ ✦ ✦ ✦"; position:absolute; top:8px; color:#bd3832;
+  font-size:12px; letter-spacing:.3em;
+}
+.title-marquee:before { left:10px; }.title-marquee:after { right:10px; }
+.marquee-small { display:block; color:#176b70; font-size:.68rem; font-weight:900; letter-spacing:.24em; }
+.title-marquee h1 {
+  margin:0 !important; color:#98282b !important;
+  font:400 clamp(2.05rem,9vw,4.55rem)/1.08 'Alfa Slab One', Georgia, serif !important;
+  letter-spacing:.025em !important; -webkit-text-stroke:1px #7f2425; text-shadow:2px 3px 0 #f5c45e, 0 0 1px #6f2422 !important;
+}
+.marquee-sub {
+  color:#176b70; font:900 clamp(1.35rem,5.5vw,2.35rem)/1.05 'Baloo 2',cursive;
+  letter-spacing:.13em; text-shadow:1px 2px 0 #f5c45e;
+}
+.cover-tagline {
+  display:inline-block; max-width:94%; margin:10px auto 4px !important;
+  padding:10px 18px; color:#49332d !important; background:#fff4dc;
+  border:2px solid #f5c45e; border-radius:999px;
+  font-weight:900 !important; box-shadow:0 4px 0 #762021;
+}
+.cover-form { background:#fff4dc !important; }
+.cover-form input { background:#fff !important; border:2px solid #c98d75 !important; color:#352522 !important; }
+.cover-start {
+  background:#f5c45e !important; color:#592a22 !important;
+  box-shadow:0 5px 0 #762021 !important; border:2px solid #fff0c9 !important;
+}
+.cover-foot { color:#ffe8b5; font-size:.72rem; font-weight:900; letter-spacing:.17em; margin:17px 0 0; }
+.hero p { color:#fff0d2; }
+h1,h2,h3,.btn,.tab,.fm,.scale button,.score { font-family:'Baloo 2',cursive !important; }
+#main > h2 { color:#fff0d2 !important; text-shadow:0 2px 0 #702020 !important; }
+.btn { border-radius:15px !important; }
+.btn.s { background:#a9d2c8 !important; color:#20433f !important; box-shadow:0 4px 0 #4e817a !important; }
+.tab { background:#fff4dc !important; color:#49332d !important; border:2px solid #dcae83 !important; }
+.tab.on { background:#f5c45e !important; color:#592a22 !important; border-color:#f5c45e !important; }
+.fm { background:#d8e9d9 !important; color:#25483a !important; }
+.ex { background:#f8dfbd !important; color:#553626 !important; }
+.opt { background:#fffaf0 !important; color:#352522 !important; border:2px solid #d7aa8b !important; }
+.opt.ok { background:#d8eadb !important; color:#20543b !important; }
+.opt.no { background:#f7d5d2 !important; color:#7d2529 !important; }
+.nav { background:linear-gradient(transparent,rgba(116,22,25,.97) 38%) !important; }
+.nav .btn { min-width:110px; }
+.float { filter:drop-shadow(0 4px 0 rgba(55,20,18,.2)); }
+@media(max-width:560px) {
+  .wrap { padding:12px 12px 100px !important; }
+  .cover-scene { min-height:175px; padding-top:8px; }
+  .scene-train { margin-right:-17px; margin-bottom:8px; }
+  .scene-tent { margin-left:-17px; margin-bottom:8px; }
+  .title-marquee { border-width:4px; border-radius:22px 22px 15px 15px; padding:10px 9px 12px; }
+  .title-marquee:before,.title-marquee:after { font-size:9px; letter-spacing:.1em; }
+  .cover-tagline { border-radius:17px; font-size:.98rem !important; }
+  .card { padding:15px !important; }
+  .nav { gap:7px; padding-left:10px; padding-right:10px; }
+  .nav .btn { min-width:0; padding:9px 13px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none !important; transition:none !important; } }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Alfa+Slab+One&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style id="retro-circus-title-font">
+.hero h1 {
+  font-family: 'Rye', 'Alfa Slab One', Georgia, serif !important;
+  line-height: 1.08 !important;
+  margin: 14px 0 20px !important;
+}
+.hero h1 span {
+  font-family: 'Rye', 'Alfa Slab One', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.05 !important;
+  font-size: clamp(2.5rem, 10.5vw, 4.8rem) !important;
+}
+.hero h1 em {
+  font-family: 'Alfa Slab One', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.12 !important;
+  margin-top: 6px !important;
+  font-size: clamp(2rem, 8.5vw, 3.8rem) !important;
+}
+@media (max-width: 560px) {
+  .hero h1 span { font-size: clamp(2.2rem, 10.5vw, 3.3rem) !important; }
+  .hero h1 em { font-size: clamp(1.85rem, 8.8vw, 2.8rem) !important; }
+}
+</style>
+<style id="end-screen-polish">
+.end-screen .end-title {
+  font-family: 'Luckiest Guy', 'Baloo 2', cursive !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.5rem, 5.5vw, 2.45rem) !important;
+  line-height: 1.22 !important;
+  letter-spacing: 0.04em !important;
+  color: #ffe28a !important;
+  -webkit-text-stroke: 1.2px #4a1410 !important;
+  text-shadow: 0 3px 0 #4a1410, 0 6px 10px rgba(30, 5, 5, 0.4) !important;
+  margin: 12px auto 14px !important;
+  max-width: 720px;
+}
+.end-student {
+  display: inline-block;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(1rem, 4vw, 1.3rem) !important;
+  letter-spacing: 0.03em !important;
+  color: #2b1b18 !important;
+  background: #ffe28a !important;
+  border: 2.5px solid #55201b !important;
+  border-radius: 999px;
+  padding: 6px 18px;
+  margin: 4px auto 16px;
+  box-shadow: 0 4px 0 #55201b;
+}
+.end-card {
+  background: #fff6e5 !important;
+  color: #2b1b18 !important;
+  border: 3px solid #55201b !important;
+  box-shadow: 0 6px 0 #55201b !important;
+}
+.end-card .score {
+  font-family: 'Fredoka', 'Baloo 2', sans-serif !important;
+  font-weight: 700 !important;
+  color: #c8221e !important;
+  text-shadow: 2px 3px 0 #ffe28a !important;
+  line-height: 1.05 !important;
+  margin-bottom: 6px;
+}
+.end-card .end-sub,
+.end-card .end-detail,
+.end-card .end-msg,
+.end-card .end-stat {
+  font-family: 'Nunito', sans-serif !important;
+  color: #2b1b18 !important;
+  font-weight: 700;
+}
+.end-card b {
+  color: #1c100e !important;
+  font-weight: 800;
+}
+.end-stat {
+  background: #ffebc2;
+  border: 2px solid #d4a66a;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.end-msg {
+  background: #e6f3ea;
+  border: 2px solid #8ec2a0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-top: 12px !important;
+}
+.end-btn {
+  font-family: 'Fredoka', 'Baloo 2', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  background: #ffe28a !important;
+  color: #2b1b18 !important;
+  border: 2.5px solid #55201b !important;
+  box-shadow: 0 5px 0 #55201b !important;
+}
+</style>
+<style id="badge-h3-contrast-fix">
+.card h3 {
+  color: #fff8e6 !important;
+  background: #b81d18 !important;
+  text-shadow: 0 1px 2px rgba(26, 8, 8, 0.55) !important;
+}
+</style>
+
+<style id="bright-yellow-start-btn">
+.cover-start,
+#btn-start.cover-start {
+  background: #ffe600 !important;
+  color: #1f1400 !important;
+  border: 3px solid #2b1800 !important;
+  box-shadow: 0 5px 0 #2b1800, 0 0 18px rgba(255, 230, 0, 0.75) !important;
+}
+.cover-start:hover:not([disabled]),
+#btn-start.cover-start:hover:not([disabled]) {
+  background: #fff033 !important;
+  box-shadow: 0 6px 0 #2b1800, 0 0 24px rgba(255, 240, 51, 0.95) !important;
+}
+</style>
+
+</head>
+<body>
+<div class="bunting"></div>
+<div class="wrap" id="main"></div>
+<div class="nav" id="nav"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mascot(s,trophy){return `<svg width="${s}" height="${s*1.12}" viewBox="0 0 180 202" role="img" aria-label="Kombi, badut karnaval ceria">
+<g stroke="#38201d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M56 151Q39 165 35 185M124 151Q141 165 145 185" fill="none" stroke-width="10"/>
+  <ellipse cx="34" cy="190" rx="19" ry="8" fill="#38201d"/><ellipse cx="146" cy="190" rx="19" ry="8" fill="#38201d"/>
+  <path d="M51 124Q90 143 129 124L137 169Q90 188 43 169Z" fill="#d92b27"/>
+  <path d="M61 139L90 157L119 139" fill="none" stroke="#ffd66b" stroke-width="8"/>
+  <path d="M48 133Q24 128 19 106M132 133Q156 128 161 106" fill="none" stroke-width="10"/>
+  <circle cx="18" cy="101" r="11" fill="#ffd66b"/><circle cx="162" cy="101" r="11" fill="#ffd66b"/>
+  <circle cx="38" cy="60" r="19" fill="#f5b83d"/><circle cx="142" cy="60" r="19" fill="#ef7891"/>
+  <ellipse cx="90" cy="88" rx="58" ry="53" fill="#fff0d8"/>
+  <path d="M48 48L90 8L132 48Z" fill="#176b70"/>
+  <path d="M58 39Q90 51 122 39" fill="none" stroke="#ffd66b" stroke-width="7"/>
+  <path d="M75 22L90 8L105 22" fill="none" stroke="#f4a83d" stroke-width="5"/>
+  <circle cx="90" cy="8" r="10" fill="#ef7891"/>
+  <ellipse cx="69" cy="84" rx="18" ry="23" fill="#fff"/>
+  <ellipse cx="111" cy="84" rx="18" ry="23" fill="#fff"/>
+  <ellipse cx="72" cy="87" rx="9" ry="13" fill="#4f8fc9" stroke="none"/>
+  <ellipse cx="108" cy="87" rx="9" ry="13" fill="#4f8fc9" stroke="none"/>
+  <circle cx="74" cy="89" r="5.5" fill="#241513" stroke="none"/>
+  <circle cx="106" cy="89" r="5.5" fill="#241513" stroke="none"/>
+  <circle cx="76" cy="81" r="4" fill="#fff" stroke="none"/>
+  <circle cx="108" cy="81" r="4" fill="#fff" stroke="none"/>
+  <path d="M51 59Q67 48 82 57M98 57Q113 48 129 59" fill="none" stroke-width="5"/>
+  <ellipse cx="48" cy="111" rx="11" ry="7" fill="#f39aa0" stroke="none"/>
+  <ellipse cx="132" cy="111" rx="11" ry="7" fill="#f39aa0" stroke="none"/>
+  <circle cx="90" cy="107" r="9" fill="#e95b67"/>
+  <path d="M73 123Q90 140 107 123" fill="none" stroke-width="4"/>
+  ${trophy?'<g transform="translate(125 108)"><path d="M2 0h25v12a12.5 12.5 0 0 1-25 0z" fill="#ffd66b"/><path d="M14 25v8M7 33h15" fill="none"/></g>':''}
+</g></svg>`}
+const gate=`<svg viewBox="0 0 400 190" width="100%" style="max-width:480px" role="img" aria-label="Gerbang karnaval"><path d="M0 14 Q200 40 400 14" stroke="#3b2f4a" stroke-width="2" fill="none"/>${[20,70,120,170,220,270,320,370].map((x,i)=>`<path d="M${x-14} ${18+Math.abs(i-3.5)*-0+ (i<4?i*3:(7-i)*3)} l14 24 l14 -24z" fill="${['#ff9ec4','#a7d8ff','#ffe58f','#b8f0d8'][i%4]}"/>`).join('')}<rect x="40" y="70" width="30" height="120" fill="#ff9ec4"/><rect x="330" y="70" width="30" height="120" fill="#a7d8ff"/>${[80,110,140,170].map(y=>`<rect x="40" y="${y}" width="30" height="14" fill="#fff" opacity=".7"/><rect x="330" y="${y}" width="30" height="14" fill="#fff" opacity=".7"/>`).join('')}<path d="M40 80 Q200 -10 360 80 L360 110 Q200 30 40 110Z" fill="#ffe58f" stroke="#3b2f4a" stroke-width="3"/><text x="200" y="78" text-anchor="middle" font-family="Baloo 2,cursive" font-weight="800" font-size="26" fill="#d6456b">KARNAVAL</text><circle cx="200" cy="130" r="38" fill="#d9c8ff" opacity=".6"/><text x="110" y="60" font-size="26">🎈</text><text x="268" y="60" font-size="26">🎈</text><text x="180" y="155" font-size="40">🎡</text></svg>`;
+// ===== DATA =====
+const ST=[
+['🎪','Pengertian','<p><b>Kombinatorika / Kombinator</b> adalah cabang matematika yang mempelajari cara menghitung banyaknya kemungkinan susunan, pilihan, atau pengelompokan objek tanpa harus menuliskan semuanya satu per satu.</p><p><b>Cara membedakannya di soal cerita:</b></p><ul><li><b>Urutan diperhatikan</b> (posisi, peringkat, atau jabatan berbeda, misal Ketua–Bendahara atau Juara 1–Juara 2) → gunakan <b>Permutasi</b>.</li><li><b>Urutan tidak diperhatikan</b> (tim atau kelompok yang isinya sama dianggap satu cara, misal memilih 2 anggota tim piket bersama) → gunakan <b>Kombinasi</b>.</li></ul><div class="ex"><b>Contoh:</b> Dari 4 siswa, memilih 2 orang sebagai <i>Ketua &amp; Bendahara</i> menghasilkan 12 susunan, sedangkan memilih 2 orang sebagai <i>tim lomba bersama</i> menghasilkan 6 cara.</div>'],
+['🎠','Aturan Penjumlahan','<p><b>Aturan Penjumlahan</b> dipakai ketika suatu kegiatan terdiri atas beberapa pilihan yang <b>saling lepas (tidak dilakukan bersamaan)</b>. Kata kuncinya adalah <b>ATAU</b>.</p><div class="fm">Banyak cara = n₁ + n₂ + ... + nₖ</div><div class="ex"><b>Contoh:</b> Untuk menuju gerbang karnaval, Raka bisa naik <b>4 angkutan kota</b> atau <b>2 ojek daring</b>. Karena Raka hanya memilih satu cara perjalanan, total pilihannya adalah <b>4 + 2 = 6 cara</b>.</div>'],
+['🍭','Aturan Perkalian','<p><b>Aturan Perkalian</b> dipakai ketika suatu kegiatan tersusun dari beberapa <b>tahap yang dilakukan berurutan atau serempak</b>. Kata kuncinya adalah <b>DAN</b>.</p><div class="fm">Banyak cara = k₁ × k₂ × ... × kₘ</div><div class="ex"><b>Contoh:</b> Nisa memilih <b>3 jenis es krim</b>, lalu <b>2 jenis topping</b>, dan <b>2 ukuran cup</b>. Banyak kombinasi sajian yang dapat dibuat adalah <b>3 × 2 × 2 = 12 cara</b>.</div><p><b>Tips cepat:</b> kata <i>ATAU</i> → dijumlahkan (+), kata <i>DAN</i> → dikalikan (×).</p>'],
+['🎡','Faktorial','<p><b>Faktorial</b> dari bilangan asli <i>n</i> (ditulis <i>n!</i>) adalah hasil perkalian bilangan bulat positif secara menurun dari <i>n</i> sampai 1.</p><div class="fm">n! = n × (n − 1) × (n − 2) × ... × 3 × 2 × 1</div><div class="ex"><b>Contoh:</b><br>• 4! = 4 × 3 × 2 × 1 = <b>24</b><br>• 6! ÷ 5! = (6 × 5!) ÷ 5! = <b>6</b><br>• Catatan penting: <b>0! = 1</b> dan <b>1! = 1</b>.</div>'],
+['🏆','Permutasi','<p><b>Permutasi</b> adalah cara menyusun <i>r</i> unsur dari <i>n</i> unsur yang tersedia (0 ≤ <i>r</i> ≤ <i>n</i>) dengan <b>memperhatikan urutan</b>.</p><div class="fm">P(n,r) = n! ÷ (n − r)!</div><div class="ex"><b>Contoh:</b> Dari <b>5 finalis</b> lomba sulap, panitia menentukan <b>Juara 1 dan Juara 2</b> (urutan berbeda).<br>P(5,2) = 5! ÷ (5 − 2)! = 5! ÷ 3! = 5 × 4 = <b>20 susunan</b>.</div><p>Jika seluruh <i>n</i> unsur disusun sekaligus: P(n,n) = <i>n!</i>.</p>'],
+['🎁','Kombinasi','<p><b>Kombinasi</b> adalah cara memilih <i>r</i> unsur dari <i>n</i> unsur yang tersedia (0 ≤ <i>r</i> ≤ <i>n</i>) <b>tanpa memperhatikan urutan</b>.</p><div class="fm">C(n,r) = n! ÷ (r! × (n − r)!)</div><div class="ex"><b>Contoh:</b> Dari <b>6 siswa relawan</b>, dipilih <b>3 orang</b> untuk bertugas bersama di stan tiket.<br>C(6,3) = 6! ÷ (3! × 3!) = (6 × 5 × 4) ÷ (3 × 2 × 1) = <b>20 cara</b>.</div><p>Hubungan permutasi dan kombinasi: P(n,r) = r! × C(n,r).</p>']
+];
+const Q=[
+['Di stan kuliner karnaval tersedia 3 pilihan minuman dan 4 pilihan makanan. Jika Tika memilih satu minuman dan satu makanan untuk dinikmati, banyak pasangan menu yang mungkin adalah ...',['7 pasangan','10 pasangan','12 pasangan','14 pasangan','24 pasangan'],2,'<b>Pembahasan:</b> Pemilihan dilakukan dua tahap berurutan (minuman DAN makanan). Gunakan aturan perkalian: 3 × 4 = <b>12 pasangan</b>.'],
+['Sinta ingin berangkat ke lapangan karnaval. Ia dapat memilih salah satu dari 4 jalur sepeda atau 3 jalur jalan kaki. Banyak cara Sinta memilih jalur berangkat adalah ...',['7 cara','9 cara','10 cara','12 cara','24 cara'],0,'<b>Pembahasan:</b> Sinta hanya memilih satu jalur (sepeda ATAU jalan kaki), sehingga pilihan saling lepas. Gunakan aturan penjumlahan: 4 + 3 = <b>7 cara</b>.'],
+['Pada lomba lari estafet sekolah yang diikuti 5 pelari terbaik, panitia akan menetapkan Juara 1 dan Juara 2. Banyak susunan pemenang yang dapat terbentuk adalah ...',['10 susunan','15 susunan','20 susunan','25 susunan','30 susunan'],2,'<b>Pembahasan:</b> Juara 1 dan Juara 2 memiliki posisi berbeda (urutan diperhatikan), sehingga memakai permutasi: P(5,2) = 5! ÷ 3! = 5 × 4 = <b>20 susunan</b>.'],
+['Bu Guru meminta 5 siswa untuk membentuk tim diskusi beranggotakan 2 orang tanpa membagi peran atau jabatan tertentu. Konsep yang tepat digunakan untuk menghitung banyak caranya adalah ...',['Aturan Penjumlahan','Faktorial','Kombinasi','Permutasi','Aturan Perkalian'],2,'<b>Pembahasan:</b> Karena tim {A, B} dan {B, A} adalah tim yang sama (urutan tidak diperhatikan), konsep yang digunakan adalah <b>Kombinasi</b>.'],
+['Sebuah kotak hadiah berisi 4 kado berbeda. Panitia akan menyusun seluruh 4 kado tersebut berjajar di meja display. Banyak cara penyusunannya adalah ...',['4 cara','8 cara','12 cara','16 cara','24 cara'],4,'<b>Pembahasan:</b> Menyusun seluruh 4 objek berbeda berjajar menggunakan faktorial: 4! = 4 × 3 × 2 × 1 = <b>24 cara</b>.'],
+['Sebuah taman hiburan memiliki 4 pintu masuk dan 3 pintu keluar. Rudi masuk lewat salah satu pintu masuk lalu keluar lewat salah satu pintu keluar. Banyak cara perjalanan Rudi adalah ...',['7 cara','9 cara','12 cara','15 cara','16 cara'],2,'<b>Pembahasan:</b> Terdiri atas dua tahap berurutan (masuk DAN keluar), maka gunakan aturan perkalian: 4 × 3 = <b>12 cara</b>.'],
+['Dari 4 jenis hadiah menarik di stan permainan, Dina ingin mengambil 2 hadiah sekaligus untuk dibawa pulang. Banyak cara Dina memilih hadiah tersebut adalah ...',['4 cara','6 cara','8 cara','12 cara','16 cara'],1,'<b>Pembahasan:</b> Mengambil 2 hadiah sekaligus tanpa memperhatikan urutan memakai kombinasi: C(4,2) = 4! ÷ (2! × 2!) = (4 × 3) ÷ (2 × 1) = <b>6 cara</b>.'],
+['Dari 6 anggota OSIS akan dipilih Ketua dan Sekretaris untuk kepanitiaan bazar. Banyak susunan pasangan pengurus yang mungkin adalah ...',['12 susunan','15 susunan','20 susunan','30 susunan','36 susunan'],3,'<b>Pembahasan:</b> Jabatan Ketua dan Sekretaris berbeda (urutan penting), sehingga memakai permutasi: P(6,2) = 6! ÷ 4! = 6 × 5 = <b>30 susunan</b>.'],
+['Rani memiliki 3 pilihan rok dan 2 pilihan blus untuk dipakai ke acara pentas seni. Banyak pasangan rok dan blus yang dapat ia kenakan adalah ...',['5 pasang','6 pasang','8 pasang','9 pasang','12 pasang'],1,'<b>Pembahasan:</b> Setiap rok dapat dipasangkan dengan setiap blus (rok DAN blus): 3 × 2 = <b>6 pasang</b>.'],
+['Dari 6 siswa relawan, akan dipilih 3 siswa untuk bertugas bersama merapikan area karnaval. Banyak cara memilih tim relawan tersebut adalah ...',['10 cara','15 cara','20 cara','30 cara','120 cara'],2,'<b>Pembahasan:</b> Memilih 3 anggota tim bersama tanpa urutan jabatan memakai kombinasi: C(6,3) = 6! ÷ (3! × 3!) = (6 × 5 × 4) ÷ (3 × 2 × 1) = <b>20 cara</b>.']
+];
+const IS=[
+['Di sebuah stan, ada 6 piala berbeda yang akan disusun sejajar di etalase, tetapi satu piala paling kanan sudah dikunci posisinya sehingga yang disusun bebas 5 piala. Jika panitia menghitung 6! ÷ 5!, hasilnya adalah ....',6,'<b>Pembahasan:</b> 6! ÷ 5! = (6 × 5!) ÷ 5! = <b>6</b>.'],
+['Di loket karnaval tersedia 4 jenis kupon wahana dan 3 jenis stiker kenang-kenangan. Jika setiap pengunjung mendapat 1 kupon dan 1 stiker, banyak pasangan yang mungkin adalah ....',12,'<b>Pembahasan:</b> Dua tahap berurutan (kupon DAN stiker), maka gunakan aturan perkalian: 4 × 3 = <b>12 pasangan</b>.'],
+['Empat orang sahabat (A, B, C, D) akan duduk berjajar di 4 kursi antrean foto booth. Banyak susunan duduk yang mungkin adalah ....',24,'<b>Pembahasan:</b> Menyusun 4 orang berbeda pada 4 kursi berurutan menggunakan permutasi seluruh unsur: P(4,4) = 4! = 4 × 3 × 2 × 1 = <b>24 susunan</b>.'],
+['Dari 5 siswa berbakat melukis, panitia memilih 3 siswa untuk mewakili kelas dalam lomba kelompok. Banyak cara pemilihan tim tersebut adalah ....',10,'<b>Pembahasan:</b> Memilih 3 orang tanpa urutan memakai kombinasi: C(5,3) = 5! ÷ (3! × 2!) = (5 × 4) ÷ (2 × 1) = <b>10 cara</b>.'],
+['Dalam pemilihan pengurus inti ekstrakurikuler dari 7 kandidat, akan ditetapkan Ketua dan Wakil Ketua. Banyak susunan pasangan Ketua–Wakil Ketua yang mungkin adalah ....',42,'<b>Pembahasan:</b> Urutan jabatan diperhatikan (Ketua vs Wakil Ketua), sehingga P(7,2) = 7! ÷ 5! = 7 × 6 = <b>42 susunan</b>.']
+];
+const MJI=[
+  ['Bima menyusun 3 bendera warna berbeda (merah, kuning, biru) berjajar di tiang stan. Banyak susunan bendera adalah ...',6,'<b>Pembahasan:</b> Susunan 3 bendera berbeda = 3! = 3 × 2 × 1 = <b>6 susunan</b>.'],
+  ['Dito menata 4 buku cerita berbeda berderet di rak stan baca. Banyak cara menata buku tersebut adalah ...',24,'<b>Pembahasan:</b> Susunan 4 buku berbeda = 4! = 4 × 3 × 2 × 1 = <b>24 cara</b>.'],
+  ['Dari 4 jenis buah di stan jus, Tari memilih 2 buah sekaligus untuk dicampur. Banyak cara memilihnya adalah ...',6,'<b>Pembahasan:</b> Memilih 2 dari 4 tanpa urutan = C(4,2) = 4! ÷ (2! × 2!) = <b>6 cara</b>.'],
+  ['Dari 4 finalis lomba pidato, dipilih Juara 1 dan Juara 2. Banyak susunan pemenang yang mungkin adalah ...',12,'<b>Pembahasan:</b> Urutan juara diperhatikan = P(4,2) = 4! ÷ 2! = 4 × 3 = <b>12 susunan</b>.'],
+  ['Sebuah tim tari terdiri atas 5 penari yang akan tampil berurutan dari posisi 1 sampai 5. Banyak urutan tampilnya adalah ...',120,'<b>Pembahasan:</b> Susunan 5 penari berurutan = 5! = 5 × 4 × 3 × 2 × 1 = <b>120 urutan</b>.']
+];
+const MJO=[['A',24],['B',6],['C',120],['D',12],['E',6]];
+// ===== STATE =====
+let p=0,S0=0;
+
+let S={pick:Array(15).fill(null),mj:Array(5).fill(''),mjDone:false,step:0};
+let user={n:'',k:''},refl=Array(5).fill(''),scale=0;
+const ok=i=>i<10?S.pick[i]===Q[i][2]:i<15?(S.pick[i]!==null&&parseFloat(String(S.pick[i]).replace(',','.'))===IS[i-10][1]):(S.mjDone&&MJO.find(o=>o[0]===S.mj[i-15])?.[1]===MJI[i-15][1]);
+const total=()=>{let t=0;for(let i=0;i<20;i++)if(ok(i))t++;return t};
+const fact=n=>n<2?1:n*fact(n-1);
+// ===== PAGES =====
+function pCover(){return `<div class="hero carnival-cover">
+  <div class="cover-kicker"><span>✦</span> MATEMATIKA SMA · KAIDAH PENCACAHAN <span>✦</span></div>
+  <div class="cover-scene" aria-label="Ilustrasi karnaval dengan badut, kereta, dan tenda">
+    <svg class="scene-train" viewBox="0 0 190 120" role="img" aria-label="Kereta karnaval mini">
+      <g stroke="#38201d" stroke-width="4" stroke-linejoin="round">
+        <path d="M15 39h103q13 0 13 13v37H15z" fill="#176b70"/>
+        <path d="M26 39V19h53q18 0 18 20" fill="#f4b33d"/>
+        <path d="M35 20h27v19H35z" fill="#fff0d8"/>
+        <path d="M112 52h18v30h-18z" fill="#d92b27"/>
+        <path d="M14 89h121" fill="none" stroke-width="7"/>
+        <circle cx="39" cy="94" r="13" fill="#f4b33d"/><circle cx="107" cy="94" r="13" fill="#f4b33d"/>
+        <circle cx="39" cy="94" r="5" fill="#fff0d8"/><circle cx="107" cy="94" r="5" fill="#fff0d8"/>
+        <path d="M132 55h28l15 21v13h-43z" fill="#d92b27"/>
+        <path d="M145 58h13l10 16h-23z" fill="#fff0d8"/>
+        <path d="M157 54l7-23h10l-4 25" fill="#f4b33d"/>
+        <path d="M5 82h17l-8 13H5z" fill="#f4b33d"/>
+        <path d="M18 45h100" stroke="#ffd66b" stroke-width="5" stroke-dasharray="7 7"/>
+      </g>
+      <path d="M68 55l7 8 7-8-7-8z" fill="#ffd66b"/>
+    </svg>
+    <div class="scene-mascot">${mascot(170)}</div>
+    <svg class="scene-tent" viewBox="0 0 170 150" role="img" aria-label="Tenda sirkus bergaris merah dan krem">
+      <g stroke="#38201d" stroke-width="3.5" stroke-linejoin="round">
+        <!-- flag and center pole -->
+        <path d="M85 13V2" fill="none" stroke-width="4"/>
+        <path d="M85 2l24 8-24 9z" fill="#f5c45e"/>
+        <!-- striped circus roof -->
+        <path d="M18 72L85 22l67 50z" fill="#f5c45e"/>
+        <path d="M18 72L85 22L53 72z" fill="#c72d2d"/>
+        <path d="M53 72L85 22l0 50z" fill="#fff0d8"/>
+        <path d="M85 22l32 50H85z" fill="#c72d2d"/>
+        <path d="M117 72L85 22l67 50z" fill="#fff0d8"/>
+        <!-- tent body -->
+        <path d="M18 72h134v61H18z" fill="#fff0d8"/>
+        <path d="M18 72h34v61H18z" fill="#c72d2d"/>
+        <path d="M85 72h34v61H85z" fill="#c72d2d"/>
+        <path d="M152 72h-17v61h17z" fill="#c72d2d"/>
+        <!-- scalloped canopy trim -->
+        <path d="M16 70q9 13 18 0q9 13 18 0q9 13 18 0q9 13 18 0q9 13 18 0q9 13 18 0q9 13 18 0q9 13 18 0" fill="none" stroke="#176b70" stroke-width="9"/>
+        <path d="M18 80h134" stroke="#f5c45e" stroke-width="4"/>
+        <!-- open entrance -->
+        <path d="M59 133V105q26-37 52 0v28z" fill="#38201d"/>
+        <path d="M85 99v34" stroke="#fff0d8" stroke-width="3"/>
+        <path d="M14 135h142" stroke="#38201d" stroke-width="5"/>
+        <path d="M24 142h122" stroke="#f5c45e" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <circle cx="85" cy="54" r="6" fill="#f5c45e" stroke="#38201d" stroke-width="2"/>
+    </svg>
+    <span class="scene-star star-a">✦</span><span class="scene-star star-b">✧</span>
+    <span class="scene-confetti conf-a">●</span><span class="scene-confetti conf-b">◆</span>
+  </div>
+  <div class="title-marquee"><span class="marquee-small">WELCOME TO THE</span><h1>KARNAVAL</h1><div class="marquee-sub">KOMBINATOR</div></div>
+  <p class="cover-tagline">Petualangan Seru Menjelajahi Dunia Kombinator!</p>
+  <div class="card form cover-form" style="max-width:520px;margin:18px auto;text-align:left">
+    <label>Nama siswa *<input id="un" placeholder="Tulis namamu" value="${esc(user.n)}" oninput="user.n=this.value.trim();updCoverBtn()"></label><br><br>
+    <label>Kelas *<input id="uk" placeholder="Contoh: XII IPA 1" value="${esc(user.k)}" oninput="user.k=this.value.trim();updCoverBtn()"></label>
+    <div id="cover-warn" style="color:#a82e3a;font-size:.9rem;font-weight:800;margin-top:8px"></div>
+  </div>
+  <button id="btn-start" class="btn big cover-start" ${user.n&&user.k?'':'disabled'} onclick="start()">🎟️ MULAI PETUALANGAN</button>
+  <div class="cover-foot">✦ BELAJAR · BERMAIN · TEMUKAN POLA ✦</div>
+</div>`}
+function pGoal(){
+  const goals=[
+    '<b>Konsep Dasar Kombinatorika:</b> Menjelaskan pengertian kaidah pencacahan, ruang kemungkinan susunan/pilihan, serta membedakan situasi yang memperhatikan urutan dan yang tidak memperhatikan urutan.',
+    '<b>Aturan Penjumlahan &amp; Perkalian:</b> Mengidentifikasi kapan memakai aturan penjumlahan (pilihan saling lepas / <i>ATAU</i>) dan kapan memakai aturan perkalian (tahapan berurutan / <i>DAN</i>), termasuk kasus dengan syarat khusus.',
+    '<b>Notasi Faktorial:</b> Menentukan nilai bentuk faktorial <i>n!</i> (perkalian menurun hingga 1, dengan 0! = 1) serta menyederhanakan pembagian faktorial seperti 7! / 5! atau n! / (n − r)! secara tepat.',
+    '<b>Permutasi:</b> Menentukan banyaknya susunan objek dengan memperhatikan urutan (posisi/jabatan berbeda), baik permutasi sebagian <i>P(n,r) = n! / (n − r)!</i> maupun penyusunan seluruh unsur <i>n!</i>.',
+    '<b>Kombinasi:</b> Menentukan banyaknya cara memilih kelompok/himpunan tanpa memperhatikan urutan menggunakan rumus <i>C(n,r) = n! / (r! × (n − r)!)</i> serta memahami hubungannya dengan permutasi.',
+    '<b>Pemecahan Masalah Kontekstual:</b> Menganalisis soal cerita sehari-hari (susunan pengurus, rute stan, paket tiket, tim lomba, dan antrean) lalu memilih strategi pencacahan yang tepat secara sistematis.'
+  ];
+  return `<div class="card b"><div class="row" style="align-items:center"><div style="flex:0 0 110px">${mascot(100)}</div><div><h2>🎯 Tujuan Pembelajaran</h2><p>Halo${user.n?', <b>'+esc(user.n)+'</b>':''}! Aku Kombi si badut. Setelah menuntaskan wahana dan arena <b>Karnaval Kombinator</b>, kamu diharapkan mampu:</p></div></div><ol style="line-height:1.65">${goals.map(t=>`<li style="margin-bottom:8px">${t}</li>`).join('')}</ol><div class="ex" style="margin-bottom:0"><b>🧭 Alur Belajar:</b> Pelajari 6 stan materi &amp; coba simulasi cerita di <b>Mesin Hitung</b> → kerjakan <b>20 soal cerita &amp; tantangan</b> (Pilihan Ganda A–E, Isian Singkat, &amp; Menjodohkan cerita) lengkap dengan pembahasannya → isi <b>Refleksi</b> → terima <b>Sertifikat &amp; Rekap Nilai</b>!</div></div>`;
+}
+function pMateri(){
+  const s=ST[S0];
+  const calcUI=[
+    `<p><b>Contoh Penerapan (Stan A):</b> Misal di karnaval ada pilihan kegiatan dari kelompok 1 dan kelompok 2. Bandingkan jika memilih <i>salah satu saja (ATAU)</i> dengan memilih <i>keduanya berurutan (DAN)</i>:</p><div class="row"><label>Pilihan kelompok 1<input id="ca" type="number" min="0" max="50" value="3" oninput="calc()"></label><label>Pilihan kelompok 2<input id="cb" type="number" min="0" max="50" value="4" oninput="calc()"></label></div>`,
+    `<p><b>Contoh Penerapan (Stan B):</b> Raka ingin memilih 1 wahana dari stan permainan (n₁) atau 1 pertunjukan dari panggung hiburan (n₂). Masukkan banyak pilihannya:</p><div class="row"><label>Pilihan kegiatan 1 (n₁)<input id="ca" type="number" min="0" max="100" value="4" oninput="calc()"></label><label>Pilihan kegiatan 2 (n₂)<input id="cb" type="number" min="0" max="100" value="2" oninput="calc()"></label></div>`,
+    `<p><b>Contoh Penerapan (Stan C):</b> Nisa menyusun paket jajanan dengan memilih 1 minuman (k₁) DAN 1 camilan (k₂). Masukkan banyak pilihan tiap tahap:</p><div class="row"><label>Banyak pilihan tahap 1 (k₁)<input id="ca" type="number" min="0" max="100" value="3" oninput="calc()"></label><label>Banyak pilihan tahap 2 (k₂)<input id="cb" type="number" min="0" max="100" value="4" oninput="calc()"></label></div>`,
+    `<p><b>Contoh Penerapan (Stan D):</b> Hitung banyak cara menyusun <i>n</i> benda berbeda secara berjajar (<i>n!</i>) untuk 0 ≤ <i>n</i> ≤ 12:</p><div class="row"><label>Jumlah benda disusun (n)<input id="cn" type="number" min="0" max="12" value="4" oninput="calc()"></label></div>`,
+    `<p><b>Contoh Penerapan (Stan E):</b> Dari <i>n</i> peserta, dipilih <i>r</i> posisi berperingkat/berurutan (misal Juara 1, Juara 2, dst.). Masukkan <i>n</i> dan <i>r</i> (0 ≤ <i>r</i> ≤ <i>n</i> ≤ 12):</p><div class="row"><label>Total peserta (n)<input id="cn" type="number" min="0" max="12" value="5" oninput="calc()"></label><label>Posisi berurutan (r)<input id="cr" type="number" min="0" max="12" value="2" oninput="calc()"></label></div>`,
+    `<p><b>Contoh Penerapan (Stan F):</b> Dari <i>n</i> siswa, dipilih <i>r</i> orang untuk satu tim bersama tanpa urutan jabatan. Masukkan <i>n</i> dan <i>r</i> (0 ≤ <i>r</i> ≤ <i>n</i> ≤ 12):</p><div class="row"><label>Total siswa (n)<input id="cn" type="number" min="0" max="12" value="6" oninput="calc()"></label><label>Anggota tim dipilih (r)<input id="cr" type="number" min="0" max="12" value="3" oninput="calc()"></label></div>`
+  ][S0];
+  return `<h2>🎪 Wahana Materi</h2><div class="tabs">${ST.map((t,i)=>`<button class="tab ${i==S0?'on':''}" onclick="S0=${i};render()">${t[0]} ${'ABCDEF'[i]}</button>`).join('')}</div><div class="card y"><div class="big-e">${s[0]}</div><h2>${'ABCDEF'[S0]}. ${s[1]}</h2>${s[2]}</div><div class="card m"><h3>🧮 Mesin Hitung &amp; Contoh · Stan ${'ABCDEF'[S0]} (${s[1]})</h3>${calcUI}<div class="fm" id="cres"></div><div class="ex" id="cexp" style="margin-bottom:0"></div></div>`;
+}
+function calc(){
+  const res=$('cres'),exp=$('cexp');
+  if(!res||!exp)return;
+  if(S0===0){
+    const a=+$('ca').value,b=+$('cb').value;
+    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0){
+      res.innerHTML=`Jika pilih salah satu (ATAU): <b>${a+b}</b> cara<br>Jika pilih keduanya berurutan (DAN): <b>${a*b}</b> pasangan`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>• Jika hanya memilih 1 dari ${a} pilihan pertama <i>atau</i> ${b} pilihan kedua (tidak bersamaan), jumlahkan: ${a} + ${b} = <b>${a+b} cara</b>.<br>• Jika memilih 1 dari ${a} pilihan pertama <i>dan</i> 1 dari ${b} pilihan kedua secara berurutan, kalikan: ${a} × ${b} = <b>${a*b} pasangan</b>.`;
+    }else{res.textContent='Masukkan bilangan bulat ≥ 0.';exp.textContent='';}
+  }else if(S0===1){
+    const a=+$('ca').value,b=+$('cb').value;
+    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0){
+      res.innerHTML=`Total pilihan = ${a} + ${b} = <b>${a+b}</b> pilihan`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>Karena hanya memilih salah satu kelompok (kata kunci: <b>ATAU</b>, saling lepas), banyak pilihan dijumlahkan: ${a} + ${b} = <b>${a+b} pilihan</b>.`;
+    }else{res.textContent='Masukkan bilangan bulat ≥ 0.';exp.textContent='';}
+  }else if(S0===2){
+    const a=+$('ca').value,b=+$('cb').value;
+    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0){
+      res.innerHTML=`Total pasangan/susunan = ${a} × ${b} = <b>${a*b}</b> cara`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>Karena terdiri atas dua tahap berurutan (kata kunci: <b>DAN</b>), banyak cara pada tiap tahap dikalikan: ${a} × ${b} = <b>${a*b} cara</b>.`;
+    }else{res.textContent='Masukkan bilangan bulat ≥ 0.';exp.textContent='';}
+  }else if(S0===3){
+    const n=+$('cn').value;
+    if(Number.isInteger(n)&&n>=0&&n<=12){
+      const val=fact(n);
+      const chain=n===0?'1 (definisi 0! = 1)':Array.from({length:n},(_,i)=>n-i).join(' × ');
+      res.innerHTML=`${n}! = <b>${val}</b>`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>Banyak susunan berjajar untuk ${n} objek berbeda adalah ${n}! = ${chain} = <b>${val} cara</b>.`;
+    }else{res.textContent='Pastikan n bilangan bulat dari 0 sampai 12.';exp.textContent='';}
+  }else if(S0===4){
+    const n=+$('cn').value,r=+$('cr').value;
+    if(Number.isInteger(n)&&Number.isInteger(r)&&n>=0&&n<=12&&r>=0&&r<=n){
+      const fn=fact(n),fnr=fact(n-r),ans=fn/fnr;
+      res.innerHTML=`P(${n},${r}) = <b>${ans}</b>`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>Urutan posisi diperhatikan, sehingga:<br>P(${n},${r}) = ${n}! ÷ (${n} − ${r})! = ${n}! ÷ ${n-r}! = ${fn} ÷ ${fnr} = <b>${ans} susunan</b>.`;
+    }else{res.textContent='Pastikan 0 ≤ r ≤ n ≤ 12.';exp.textContent='';}
+  }else if(S0===5){
+    const n=+$('cn').value,r=+$('cr').value;
+    if(Number.isInteger(n)&&Number.isInteger(r)&&n>=0&&n<=12&&r>=0&&r<=n){
+      const fn=fact(n),fr=fact(r),fnr=fact(n-r),ans=fn/(fr*fnr);
+      res.innerHTML=`C(${n},${r}) = <b>${ans}</b>`;
+      exp.innerHTML=`<b>💡 Pembahasan Lengkap:</b><br>Urutan tidak diperhatikan (kelompok yang sama dihitung sekali), sehingga:<br>C(${n},${r}) = ${n}! ÷ (${r}! × (${n} − ${r})!) = ${fn} ÷ (${fr} × ${fnr}) = ${fn} ÷ ${fr*fnr} = <b>${ans} cara</b>.`;
+    }else{res.textContent='Pastikan 0 ≤ r ≤ n ≤ 12.';exp.textContent='';}
+  }
+}
+function pArena(){const s=S.step;let h=`<h2>🎯 Arena Tantangan</h2><p style="margin:0">Skor sementara: <b>${total()}</b> / 20</p><div class="dots">${Array.from({length:20},(_,i)=>{const a=i<15?S.pick[i]!==null:S.mjDone;return `<span class="dot ${a?(ok(i)?'c':'w'):''} ${(i==s||(s==15&&i>=15))?'cur':''}"></span>`}).join('')}</div>`;
+let done;
+if(s<10){const q=Q[s],a=S.pick[s]!==null;done=a;h+=`<div class="card p"><span class="big-e">${['🎈','🎠','🏆','🎁','🎡','🚪','🎁','🎪','👕','🎨'][s]}</span><h3>Stan ${s+1} · Pilihan Ganda</h3><p>${q[0]}</p>${q[1].map((o,i)=>`<button class="opt ${a?(i==q[2]?'ok':i==S.pick[s]?'no':''):''}" ${a?'disabled':''} onclick="pick(${s},${i})">${'ABCDE'[i]}. ${esc(o)}</button>`).join('')}${a?`<div class="fb">${ok(s)?'🎉 Benar!':'😅 Belum tepat.'} ${q[3]}</div>`:''}</div>`}
+else if(s<15){const q=IS[s-10],a=S.pick[s]!==null;done=a;h+=`<div class="card p"><span class="big-e">✏️</span><h3>Stan ${s+1} · Isian Singkat</h3><p>${q[0]}</p><div class="row"><input id="isi" type="number" inputmode="numeric" placeholder="Jawabanmu" ${a?'disabled value="'+esc(S.pick[s])+'"':''}><button class="btn" ${a?'disabled':''} onclick="isi(${s})">Cek Jawaban</button></div>${a?`<div class="fb">${ok(s)?'🎉 Benar!':'😅 Belum tepat. Jawaban: '+q[1]+'.'} ${q[2]}</div>`:''}</div>`}
+else{done=S.mjDone;h+=`<div class="card p"><span class="big-e">🎟️</span><h3>Stan 16–20 · Menjodohkan</h3><p>Pasangkan kolom A dengan jawaban yang tepat di kolom B.</p><div class="cols"><div class="fm" style="margin:0">${MJO.map(o=>o[0]+'. '+o[1]).join('<br>')}</div><div><b>Kolom B</b><br><small>(Kolom B: A=24, B=6, C=120, D=12, E=6)</small></div></div>${MJI.map((m,i)=>{const g=S.mjDone;return `<div class="mj"><b>${16+i}. ${m[0]} ${g?(ok(15+i)?'✅':'❌'):''}</b><select ${g?'disabled':''} onchange="S.mj[${i}]=this.value;"><option value="">Pilih pasangan...</option>${MJO.map(o=>`<option value="${o[0]}" ${S.mj[i]==o[0]?'selected':''}>${o[0]}. ${o[1]}</option>`).join('')}</select></div>${g?`<div class="fb" style="margin:0 0 6px">${m[2]}</div>`:''}`}).join('')}<button class="btn" ${S.mjDone?'disabled':''} onclick="mjCheck()">Periksa Pasangan</button></div>`}
+h+=`<div class="row"><button class="btn s" onclick="S.step>0?(S.step--,render()):go(2)">← Kembali</button><button class="btn" ${done?'':'disabled'} onclick="${s<15?'S.step++;render()':'go(4)'}">${s<15?'Stan berikutnya →':'Selesai! Ke Refleksi 🌙'}</button></div>`;return h}
+const reflOk=()=>refl.every(r=>r.trim().length>0)&&scale>0;
+function updReflBtn(){const b=$('btn-next');if(b)b.disabled=!reflOk();const h=$('refl-hint');if(h)h.style.display=reflOk()?'none':'block';}
+function pRefl(){const Qs=['Apa hal baru yang kamu pelajari dari materi kombinator?','Apa perbedaan antara permutasi dan kombinasi?','Bagian materi mana yang paling mudah kamu pahami?','Bagian mana yang masih membuatmu bingung?','Bagaimana penerapan kombinator dalam kehidupan sehari-hari?'];return `<div style="text-align:center;color:#fff"><div class="float">${mascot(110)}</div><h1 style="color:#ffe58f">🌙 Waktunya Refleksi!</h1><p>Hebat, ${esc(user.n||'Sahabat')}! Kombi bangga padamu. Yuk renungkan petualanganmu malam ini ✨</p></div>${Qs.map((q,i)=>`<div class="card nightcard"><b>${i+1}. ${q} *</b><textarea rows="3" placeholder="Tulis jawabanmu..." oninput="refl[${i}]=this.value;updReflBtn()">${esc(refl[i])}</textarea></div>`).join('')}<div class="card nightcard"><b>Skala pemahamanku (1 = belum paham, 5 = sangat paham) *</b><div class="scale">${[1,2,3,4,5].map(n=>`<button class="${scale==n?'on':''}" onclick="scale=${n};render()">${n}</button>`).join('')}</div><p id="refl-hint" style="display:${reflOk()?'none':'block'};color:#a82e3a;font-size:.9rem;font-weight:800;margin:10px 0 0">✍️ Isi semua 5 pertanyaan refleksi dan pilih skala pemahaman dulu untuk melihat hasil.</p></div><div class="card nightcard" style="text-align:center;border-color:#ffe58f"><b>💌 Setiap kemungkinan memiliki perhitungan, setiap tantangan memiliki solusi. Terus belajar dan jangan takut mencoba!</b></div>`}
+function pEnd(){
+  const t=total(),sc=Math.round(t/20*100);
+  const mc=[...Array(10).keys()].filter(ok).length;
+  const is=[10,11,12,13,14].filter(ok).length;
+  const mj=[15,16,17,18,19].filter(ok).length;
+  const pred=sc>=85?'Sangat Baik (A)':sc>=70?'Baik (B)':sc>=50?'Cukup (C)':'Perlu Latihan Lagi (D)';
+  const msg=sc>=85?'Luar biasa! Kamu sudah menguasai konsep dasar, aturan pencacahan, faktorial, permutasi, dan kombinasi dengan sangat mantap! 🌟':sc>=70?'Kerja bagus! Pemahamanmu sudah cukup kuat, tinggal perbanyak latihan soal cerita agar makin cepat dan tepat. 👏':sc>=50?'Bagus! Kamu sudah berusaha menyelesaikan tantangan. Ulangi wahana materi dan mesin hitung lalu coba lagi ya. 💪':'Jangan patah semangat! Pelajari kembali contoh di tiap stan materi dan pembahasan soalnya, lalu coba lagi. 🤗';
+  const lvl=scale||2;
+  const stars='⭐'.repeat(lvl)+'☆'.repeat(5-lvl);
+  const reflSummary=refl.map((r,idx)=>`<div style="margin:6px 0"><b>Refleksi ${idx+1}:</b> ${esc(r||'-')}</div>`).join('');
+  return `<div class="hero end-screen">
+    <div class="float">${mascot(145,1)}</div>
+    <h1 class="end-title">🏅 SERTIFIKAT KARNAVAL KOMBINATOR</h1>
+    <div class="end-student">Nama: ${esc(user.n||'Sahabat Karnaval')}${user.k?' · Kelas: '+esc(user.k):''}</div>
+    <div class="card end-card" style="text-align:left">
+      <div style="text-align:center">
+        <div style="font-size:.95rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#70534a">Skor Akhir Total</div>
+        <div class="score">${sc} / 100</div>
+        <p class="end-sub" style="margin:4px 0 12px"><b>${t} dari 20 soal benar</b></p>
+      </div>
+      <div class="cols end-cols">
+        <div class="end-stat">🏷️ <b>Predikat:</b><br>${pred}</div>
+        <div class="end-stat">⭐ <b>Tingkat Pemahaman:</b><br>${lvl} / 5 ${stars}</div>
+      </div>
+      <div class="end-stat" style="margin-top:12px">
+        <b>📊 Rincian Perolehan:</b><br>
+        • Pilihan Ganda (A–E): <b>${mc} / 10</b> benar<br>
+        • Isian Singkat: <b>${is} / 5</b> benar<br>
+        • Menjodohkan Cerita: <b>${mj} / 5</b> benar
+      </div>
+      <p class="end-msg"><b>🌟 Apresiasi:</b> ${msg}</p>
+      <div class="ex" style="margin-top:12px;margin-bottom:0">
+        <b>📝 Catatan Refleksimu:</b>
+        ${reflSummary}
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="btn big end-btn" onclick="restart()">🔄 ULANGI PEMBELAJARAN</button>
+    </div>
+  </div>`;
+}
+const pages=[pCover,pGoal,pMateri,pArena,pRefl,pEnd];
+// ===== LOGIC =====
+function render(){document.body.classList.toggle('night',p==4);$('main').innerHTML=pages[p]();const n=$('nav');
+n.innerHTML=(p==0||p==3||p==5)?'':`<button class="btn s" onclick="go(${p-1})">← Kembali</button><button class="btn" onclick="go(${p+1})">${p==4?'Lihat Hasil 🏆':'Lanjut →'}</button>`;if(p==2)calc()}
+function go(i){p=i;render();scrollTo({top:0})}
+function updCoverBtn(){const b=$('btn-start');if(b)b.disabled=!(user.n&&user.k);}
+function start(){user.n=$('un').value.trim();user.k=$('uk').value.trim();if(!user.n||!user.k){const w=$('cover-warn');if(w)w.textContent='Isi Nama siswa dan Kelas terlebih dahulu ya 😊';return;}go(1)}
+function pick(s,i){S.pick[s]=i;render()}
+function isi(s){const v=$('isi').value.trim();if(v==='')return;S.pick[s]=v;render()}
+function mjCheck(){if(S.mj.includes('')){const b=document.querySelector('.card.p');if(!b.querySelector('.warn'))b.insertAdjacentHTML('beforeend','<div class="fb warn">Pilih pasangan untuk semua nomor dulu ya 😊</div>');return}S.mjDone=true;render()}
+function restart(){S={pick:Array(15).fill(null),mj:Array(5).fill(''),mjDone:false,step:0};refl=Array(5).fill('');scale=0;S0=0;go(0)}
+function mascot(s,t){return `<svg width="${s}" height="${s}" viewBox="0 0 120 130" role="img" aria-label="Maskot badut Kombi"><g stroke="#1a0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 96h32l6 28H38z" fill="#d91a12"/><path d="M40 112l-14 10M80 112l14 10" fill="none"/><circle cx="20" cy="46" r="16" fill="#ffd21f"/><circle cx="100" cy="46" r="16" fill="#d91a12"/><ellipse cx="60" cy="60" rx="42" ry="37" fill="#ffe3c4"/><path d="M36 32L60 0l24 32z" fill="#ffd21f"/><circle cx="60" cy="4" r="7" fill="#d91a12"/><ellipse cx="43" cy="60" rx="16" ry="19" fill="#fff"/><ellipse cx="77" cy="60" rx="16" ry="19" fill="#fff"/><circle cx="45" cy="62" r="11" fill="#d91a12" stroke="none"/><circle cx="75" cy="62" r="11" fill="#d91a12" stroke="none"/><circle cx="46" cy="62" r="6" fill="#1a0a0a" stroke="none"/><circle cx="74" cy="62" r="6" fill="#1a0a0a" stroke="none"/><circle cx="49" cy="58" r="3" fill="#fff" stroke="none"/><circle cx="77" cy="58" r="3" fill="#fff" stroke="none"/><circle cx="60" cy="80" r="5" fill="#d91a12" stroke-width="3"/><path d="M50 88Q60 102 70 88Q60 92 50 88z" fill="#ff6b81" stroke-width="3"/><circle cx="27" cy="78" r="5" fill="#ff7a7a" stroke="none"/><circle cx="93" cy="78" r="5" fill="#ff7a7a" stroke="none"/>${t?'<g transform="translate(84 78)"><path d="M2 0h26v14a13 13 0 0 1-26 0z" fill="#ffd21f"/><path d="M15 27v8M7 35h16"/></g>':''}</g></svg>`}
+const gate2=`<svg viewBox="0 0 400 190" width="100%" style="max-width:480px" role="img" aria-label="Gerbang karnaval"><g stroke="#1a0a0a" stroke-width="4" stroke-linejoin="round"><rect x="40" y="70" width="36" height="118" fill="#d91a12"/><rect x="324" y="70" width="36" height="118" fill="#d91a12"/>${[84,114,144,170].map(y=>`<rect x="40" y="${y}" width="36" height="14" fill="#ffd21f"/><rect x="324" y="${y}" width="36" height="14" fill="#ffd21f"/>`).join('')}<path d="M30 84Q200 -16 370 84L370 120Q200 30 30 120Z" fill="#ffd21f"/>${[30,80,130,180,230,280,330].map((x,i)=>`<path d="M${x} ${6+Math.abs(i-3)*3} l22 0 l-11 24z" fill="${i%2?'#fff3d6':'#d91a12'}" stroke-width="3"/>`).join('')}</g><text x="200" y="82" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="900" font-size="30" fill="#d91a12" stroke="#1a0a0a" stroke-width="1.5" paint-order="stroke">KARNAVAL</text><text x="172" y="170" font-size="44">🎡</text><text x="96" y="60" font-size="28">🎈</text><text x="276" y="60" font-size="28">🎈</text></svg>`;
+const O='stroke="#1a0a0a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+function scene(k,w=84){const R='#d91a12',Y='#ffd21f',C='#fff3d6',P='#ff9ec4';const g=[
+`<path d="M8 48L50 12l42 36z" fill="${R}"/><path d="M8 48h84v6q-10.5 12-21 0q-10.5 12-21 0q-10.5 12-21 0q-10.5 12-21 0z" fill="${Y}"/><rect x="14" y="58" width="72" height="32" fill="${C}"/><path d="M42 90V72q8-10 16 0v18z" fill="${R}"/><path d="M50 12V3l11 4-11 4" fill="${Y}"/>`,
+`<path d="M10 38L50 10l40 28z" fill="${Y}"/><path d="M24 38v42M50 38v42M76 38v42"/><circle cx="37" cy="58" r="9" fill="${C}"/><circle cx="63" cy="58" r="9" fill="${P}"/><rect x="8" y="78" width="84" height="13" rx="5" fill="${R}"/>`,
+`<path d="M38 62h24l-8 30h-8z" fill="${Y}"/><circle cx="50" cy="38" r="22" fill="${P}"/><circle cx="32" cy="48" r="14" fill="${P}"/><circle cx="68" cy="48" r="14" fill="${P}"/><path d="M42 30q4-6 10-4" stroke="#fff" fill="none"/>`,
+`<path d="M50 44L28 92M50 44L72 92"/><circle cx="50" cy="44" r="32" fill="${C}"/><path d="M50 12v64M18 44h64M27 21l46 46M73 21L27 67" stroke-width="2.5"/>${[[50,12,R],[50,76,Y],[18,44,P],[82,44,R]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="${a[2]}"/>`).join('')}`,
+`<path d="M30 12h40v24a20 20 0 0 1-40 0z" fill="${Y}"/><path d="M30 20H18q0 20 14 22M70 20h12q0 20-14 22" fill="none"/><path d="M45 56h10v18H45z" fill="${Y}"/><rect x="28" y="74" width="44" height="16" rx="4" fill="${R}"/><path d="M50 18l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="${C}" stroke-width="2"/>`,
+`<rect x="16" y="44" width="68" height="46" rx="4" fill="${R}"/><rect x="10" y="32" width="80" height="16" rx="4" fill="${Y}"/><path d="M50 32v58"/><path d="M50 32Q26 6 32 26ZM50 32Q74 6 68 26Z" fill="${P}"/>`][k%6];return `<svg width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><g ${O}>${g}</g></svg>`}
+function mascot(s,t){return `<svg width="${s}" height="${s*1.08}" viewBox="0 0 180 194" role="img" aria-label="Kombi, maskot badut karnaval yang ceria">
+<defs>
+ <linearGradient id="kFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#ffd9bd"/></linearGradient>
+ <linearGradient id="kRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6655"/><stop offset="1" stop-color="#d91e27"/></linearGradient>
+ <linearGradient id="kGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff17a"/><stop offset="1" stop-color="#ffb51e"/></linearGradient>
+</defs>
+<g stroke="#55201b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+ <!-- little shoes and legs -->
+ <path d="M70 151L64 171M110 151L116 171" fill="none" stroke-width="9"/>
+ <ellipse cx="56" cy="177" rx="20" ry="10" fill="#57211c"/>
+ <ellipse cx="124" cy="177" rx="20" ry="10" fill="#57211c"/>
+ <!-- arms -->
+ <path d="M49 119Q28 128 28 151M131 119Q152 128 152 151" fill="none" stroke-width="10"/>
+ <circle cx="27" cy="154" r="10" fill="#fff0d9"/>
+ <circle cx="153" cy="154" r="10" fill="#fff0d9"/>
+ <!-- body -->
+ <path d="M54 111Q90 128 126 111L134 158Q90 173 46 158Z" fill="url(#kRed)"/>
+ <path d="M67 124L90 140L113 124" fill="none" stroke="#ffe05b" stroke-width="7"/>
+ <circle cx="90" cy="147" r="7" fill="#fff0d9"/>
+ <!-- collar -->
+ <path d="M49 111L90 132L131 111L121 137L90 149L59 137Z" fill="#fff4db"/>
+ <path d="M62 119L90 135L118 119" fill="none" stroke="#ffbf28" stroke-width="5"/>
+ <!-- ears and fluffy side hair -->
+ <circle cx="38" cy="70" r="22" fill="#ffbd45"/>
+ <circle cx="142" cy="70" r="22" fill="#ff82a0"/>
+ <path d="M37 83Q19 93 34 111Q47 122 55 104M143 83Q161 93 146 111Q133 122 125 104" fill="#6c302b"/>
+ <circle cx="34" cy="105" r="9" fill="#ffbd45"/>
+ <circle cx="146" cy="105" r="9" fill="#ff82a0"/>
+ <!-- face -->
+ <ellipse cx="90" cy="78" rx="57" ry="53" fill="url(#kFace)"/>
+ <!-- cap -->
+ <path d="M48 39L90 5L132 39Q90 51 48 39Z" fill="url(#kGold)"/>
+ <path d="M55 35Q90 48 125 35" fill="none" stroke="#e72b32" stroke-width="7"/>
+ <circle cx="90" cy="9" r="11" fill="#ff8aaa"/>
+ <circle cx="90" cy="9" r="4" fill="#fff5e8" stroke="none"/>
+ <!-- eyes -->
+ <ellipse cx="67" cy="76" rx="19" ry="24" fill="#fff" stroke-width="3.5"/>
+ <ellipse cx="113" cy="76" rx="19" ry="24" fill="#fff" stroke-width="3.5"/>
+ <ellipse cx="70" cy="80" rx="10" ry="14" fill="#55a6df" stroke="none"/>
+ <ellipse cx="110" cy="80" rx="10" ry="14" fill="#55a6df" stroke="none"/>
+ <ellipse cx="72" cy="82" rx="5.5" ry="8" fill="#251b25" stroke="none"/>
+ <ellipse cx="108" cy="82" rx="5.5" ry="8" fill="#251b25" stroke="none"/>
+ <circle cx="74" cy="73" r="4.5" fill="#fff" stroke="none"/>
+ <circle cx="110" cy="73" r="4.5" fill="#fff" stroke="none"/>
+ <path d="M49 53Q66 42 81 52M99 52Q114 42 131 53" fill="none" stroke-width="5"/>
+ <!-- blush, nose, smile -->
+ <ellipse cx="48" cy="101" rx="12" ry="7" fill="#ff9aaa" stroke="none"/>
+ <ellipse cx="132" cy="101" rx="12" ry="7" fill="#ff9aaa" stroke="none"/>
+ <ellipse cx="90" cy="101" rx="9" ry="8" fill="#f45c79"/>
+ <path d="M72 112Q90 130 108 112" fill="#ed7180"/>
+ <path d="M72 112Q90 121 108 112" fill="none" stroke-width="3.5"/>
+ <!-- little star decorations -->
+ <path d="M25 39L29 29L33 39L43 43L33 47L29 57L25 47L15 43Z" fill="#ffe36a" stroke-width="2.5"/>
+ <path d="M147 39L151 29L155 39L165 43L155 47L151 57L147 47L137 43Z" fill="#ffe36a" stroke-width="2.5"/>
+ ${t?'<g transform="translate(126 122)"><path d="M0 0H29L25 22H4Z" fill="#ffd43b"/><path d="M6 22V30M23 22V30M2 30H27" fill="none"/></g>':''}
+</g></svg>`}
+
+function render(){document.body.classList.toggle('night',p==4);$('main').innerHTML=pages[p]();document.querySelectorAll('.big-e').forEach(e=>e.innerHTML=scene(p==2?S0:S.step%6,64));const n=$('nav');if(p==0||p==3||p==5){n.innerHTML='';}else if(p==2){const isLast=S0>=ST.length-1;n.innerHTML=`<button class="btn s" onclick="go(${p-1})">← Kembali</button>${isLast?`<button id="btn-next" class="btn" onclick="go(3)">Lanjut ke Soal →</button>`:`<button id="btn-next" class="btn" onclick="S0++;render();scrollTo({top:0})">Stan berikutnya →</button>`}`;}else{const dis=(p==4&&!reflOk())?'disabled':'';n.innerHTML=`<button class="btn s" onclick="go(${p-1})">← Kembali</button><button id="btn-next" class="btn" ${dis} onclick="go(${p+1})">${p==4?'Lihat Hasil 🏆':'Lanjut →'}</button>`;}if(p==2)calc()}
+render();
+</script>
+</body>
+</html>
